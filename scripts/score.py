@@ -41,6 +41,8 @@ else:
 out = pathlib.Path('output') / key
 out.mkdir(exist_ok=True, parents=True)
 for path in sorted(pathlib.Path('data/boards').glob('*.json')):
+    if os.getenv('BOARD','all') not in ('all',path.stem):
+        continue
     board = json.loads(path.read_text(encoding='utf8'))
     n = board['limit']
     guard = {
@@ -58,7 +60,7 @@ entry ::= [A-Z] [^|\n\r\t]{1,42} " | " ("100" | [1-9] [0-9])
     payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.65, 'seed':117,
                'max_tokens':1300, 'grammar':grammar}
     for attempt in range(3):
-        payload['seed'] = 117 + attempt
+        payload['seed'] = int(os.getenv('SAMPLE_SEED','117')) + attempt
         request = urllib.request.Request(url+'/v1/chat/completions',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})
         with urllib.request.urlopen(request,timeout=220) as r:
             response = json.load(r)['choices'][0]['message']['content']

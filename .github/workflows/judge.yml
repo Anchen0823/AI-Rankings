@@ -2,6 +2,14 @@ name: Generate proposed scores
 on:
   workflow_dispatch:
     inputs:
+      seed:
+        description: Sampling seed
+        type: number
+        default: 117
+      board:
+        description: Topic or all
+        type: string
+        default: all
       models:
         description: Models to sample
         type: choice
@@ -25,6 +33,8 @@ jobs:
     timeout-minutes: 15
     env:
       MODEL: ${{ matrix.model }}
+      SAMPLE_SEED: ${{ inputs.seed }}
+      BOARD: ${{ inputs.board }}
     steps:
       - uses: actions/checkout@v4
         with:
