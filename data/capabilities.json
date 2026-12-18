@@ -1,0 +1,45 @@
+{
+  "source": "Artificial Analysis Progress Index v1",
+  "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-progress-index",
+  "methodology": "https://artificialanalysis.ai/methodology/progress-index",
+  "asOf": "2026-12-18",
+  "models": {
+    "gpt-6-3-astra": {
+      "variant": "ChatGPT · GPT-6.3 Astra（最高）",
+      "reference": "GPT-6.3 Astra (Max)",
+      "slug": "gpt-6-3-astra",
+      "index": 368,
+      "match": "effort",
+      "note": "按 ChatGPT 界面的“最高”对应 Max，未提供具体快照编号。"
+    },
+    "qwen": {
+      "variant": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "reference": "Qwen3 4B 2507 Instruct",
+      "slug": "qwen3-4b-2507-instruct",
+      "index": 175,
+      "match": "base"
+    },
+    "gemma": {
+      "variant": "gemma-3-4b-it-Q4_K_M",
+      "reference": "Gemma 3 4B Instruct",
+      "slug": "gemma-3-4b",
+      "index": 133,
+      "match": "base"
+    },
+    "llama": {
+      "variant": "Llama-3.2-3B-Instruct-Q4_K_M",
+      "reference": "Llama 3.2 Instruct 3B",
+      "slug": "llama-3-2-instruct-3b",
+      "index": 122,
+      "match": "base"
+    },
+    "mistral": {
+      "variant": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+      "reference": "Mistral 7B Instruct v0.1",
+      "slug": "mistral-7b-instruct",
+      "index": 95,
+      "match": "proxy",
+      "note": "本站运行 v0.3。公开指数仅列出 v0.1，暂借用同系列数据估算。"
+    }
+  }
+}

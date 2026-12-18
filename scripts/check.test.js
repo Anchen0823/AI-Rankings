@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {rank,validateSubmission,sample,promptFor} from '../public/core.js'
+import {validateSubmission,sample,promptFor} from './ballots.js'
+import {rank,weightingFor,abilityWeights,resolveWeights,weightMode} from '../public/core.js'
 import {readFileSync} from 'node:fs'
 const read=file=>JSON.parse(readFileSync(file,'utf8'))
 const profiles=[{name:'牛顿',subtitle:'Isaac Newton',aliases:['Newton']}]
@@ -56,4 +57,67 @@ test('published data reproduce per-model lists and the union',()=>{
       assert.equal(rows[0].average,96.3)
     }
   }
+})
+
+const registry=read('data/capabilities.json')
+const astra=read('submissions/scientists.gpt-6-3-astra.json')
+const panel=[astra,...['qwen','gemma','llama','mistral'].map(id=>read('data/ballots/scientists.'+id+'.json'))]
+const scientists=read('data/profiles/scientists.json')
+const defaults=weightingFor(panel,registry).models.map(m=>m.weight)
+
+test('use a common scale, matched variants and a separately labeled proxy',()=>{
+  assert.deepEqual(defaults,[100,46,39,37,33])
+  assert.deepEqual(abilityWeights([100,0]),abilityWeights([200,100]))
+  assert.deepEqual(abilityWeights([100,0]),[100,67])
+  assert.deepEqual(abilityWeights([100]),[100])
+  assert.throws(()=>abilityWeights([95,null]))
+  assert.equal(weightingFor(panel,registry).models.at(-1).match,'proxy')
+  assert.throws(()=>weightingFor([first],registry))
+  assert.throws(()=>weightingFor([{model:{...astra.model,variant:'unknown'}}],registry))
+  assert.throws(()=>validateSubmission({...astra,weight:100},[read('data/boards/scientists.json')],[]))
+})
+
+test('Astra contributes exactly 20 unchanged explanations across 45 matching people',()=>{
+  const rows=rank(panel,scientists,defaults)
+  assert.equal(rows.length,45)
+  assert.ok(rows.every(r=>r.item.portrait!=null&&r.item.period))
+  assert.equal(rows.reduce((s,r)=>s+r.count,0),100)
+  const originals=rows.map(r=>r.entries[0]).filter(Boolean).sort((a,b)=>a.order-b.order)
+  assert.equal(originals.length,20)
+  assert.deepEqual(originals.map(({order,...entry})=>entry),astra.scores)
+  assert.ok(originals.every(e=>e.reason?.length))
+  assert.deepEqual(rows.filter(r=>r.count===1 && r.entries[0]).map(r=>r.item.subtitle),
+    ['Ludwig Boltzmann','Werner Heisenberg','Francis Crick'])
+  assert.equal(rows[0].average,97.8)
+  assert.equal(rows[0].item.subtitle,'Isaac Newton')
+  const equal=rank(panel,scientists)
+  assert.equal(rows.find(r=>r.item.subtitle==='Alan Turing').position,17)
+  assert.equal(equal.find(r=>r.item.subtitle==='Alan Turing').position,21)
+  for (const r of rows) {
+    const expected=r.scores.reduce((sum,x,i)=>sum+Math.round((x??0)*10)*defaults[i],0)
+    assert.equal(r.average,Math.round(expected/255)/10)
+  }
+})
+test('new and old share links map by identity, invalid settings use ability weights',()=>{
+  const decode=str=>resolveWeights(new URLSearchParams(str),panel,defaults)
+  assert.deepEqual(decode('weights=10,20,30,40'),[0,10,30,20,40])
+  assert.deepEqual(decode('weights=10,20,30,40,50'),[50,10,30,20,40])
+  assert.deepEqual(decode('weights=gemma:70,qwen:15,gpt-6-3-astra:63'),[63,15,70,0,0])
+  for(const invalid of ['','qwen:0','qwen:22,qwen:33','other:1','llama:1000','10,0','mistral:-2']) {
+    assert.deepEqual(decode('weights='+invalid),defaults)
+  }
+  assert.equal(weightMode(decode('weighting=equal'),defaults),'equal')
+  assert.equal(weightMode(decode('weights=gemma:81'),defaults),'custom')
+  assert.equal(weightMode(decode(''),defaults),'ability')
+})
+test('zero-weight panel members cannot change tie-breaks',()=>{
+  const a=make('alpha','A','B',100,100)
+  const b=make('beta','B','C',100,99)
+  assert.equal(rank([a,b],[],[100,0])[0].item.name,'A')
+})
+test('public site has read-only data access and no personal upload UI',()=>{
+  const app=readFileSync('public/app.js','utf8')+readFileSync('scripts/index.template.html','utf8')
+  assert.doesNotMatch(app,/提交榜单|模型接入|\/new\/main|type="file"|data-act="submit"|function submit\(/)
+  assert.match(app,/模型能力/)
+  assert.match(app,/加权对比/)
 })

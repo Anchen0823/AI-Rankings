@@ -507,5 +507,32 @@
     "period": "1773–1829",
     "description": "用光的干涉现象支持波动理论，并研究人眼的色觉。",
     "aliases": []
+  },
+  {
+    "name": "路德维希·玻尔兹曼",
+    "subtitle": "Ludwig Boltzmann",
+    "portrait": 44,
+    "field": "统计物理学",
+    "period": "1844–1906",
+    "description": "用分子运动的统计规律解释热力学现象，揭示熵与微观状态数之间的联系。",
+    "aliases": ["Ludwig Eduard Boltzmann", "Boltzmann", "玻尔兹曼", "玻尔茨曼"]
+  },
+  {
+    "name": "维尔纳·海森堡",
+    "subtitle": "Werner Heisenberg",
+    "portrait": 45,
+    "field": "量子物理学",
+    "period": "1901–1976",
+    "description": "参与创立矩阵力学，提出不确定性原理，揭示了位置与动量等物理量之间的量子限制。",
+    "aliases": ["Werner Karl Heisenberg", "Heisenberg", "海森堡"]
+  },
+  {
+    "name": "弗朗西斯·克里克",
+    "subtitle": "Francis Crick",
+    "portrait": 46,
+    "field": "分子生物学",
+    "period": "1916–2004",
+    "description": "与詹姆斯·沃森共同提出 DNA 双螺旋结构模型，研究遗传信息的传递与遗传密码。",
+    "aliases": ["Francis Harry Compton Crick", "Crick", "克里克"]
   }
 ]

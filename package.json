@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "prompt": "node scripts/build.mjs prompt",
     "test": "node --test scripts/check.test.js",
     "check": "node scripts/build.mjs check",
     "import": "node scripts/build.mjs import"
