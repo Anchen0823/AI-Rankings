@@ -1,0 +1,89 @@
+{
+  "id": "inventions",
+  "title": "改变人类生活的 10 项发明",
+  "category": "技术发明",
+  "subject": "发明",
+  "criteria": "综合衡量发明对人类生活的改变程度、影响范围、持续时间，以及对其他发明的推动作用。",
+  "items": [
+    {
+      "id": "wheel",
+      "name": "车轮",
+      "subtitle": "Wheel",
+      "field": "交通",
+      "period": "史前",
+      "description": "把滑动变成滚动，改变了运输与机械传动的方式。"
+    },
+    {
+      "id": "writing",
+      "name": "文字",
+      "subtitle": "Writing",
+      "field": "信息",
+      "period": "古代",
+      "description": "让记忆与知识跨越个体寿命，支撑了复杂社会的协作。"
+    },
+    {
+      "id": "paper",
+      "name": "造纸术",
+      "subtitle": "Papermaking",
+      "field": "信息",
+      "period": "古代",
+      "description": "以相对轻便、廉价的材料承载知识，降低了记录与传播的成本。"
+    },
+    {
+      "id": "printing",
+      "name": "印刷术",
+      "subtitle": "Printing",
+      "field": "信息",
+      "period": "中古",
+      "description": "让同一文本得以大量复制，加快了知识传播。"
+    },
+    {
+      "id": "steam",
+      "name": "蒸汽机",
+      "subtitle": "Steam engine",
+      "field": "动力",
+      "period": "近代",
+      "description": "用热能提供稳定的机械动力，推动工厂生产与铁路运输。"
+    },
+    {
+      "id": "vaccine",
+      "name": "疫苗",
+      "subtitle": "Vaccines",
+      "field": "医学",
+      "period": "近代",
+      "description": "通过诱导免疫保护，减少多种传染病造成的伤亡。"
+    },
+    {
+      "id": "generator",
+      "name": "发电机",
+      "subtitle": "Electric generator",
+      "field": "能源",
+      "period": "近代",
+      "description": "把机械能转换为电能，为大规模供电奠定基础。"
+    },
+    {
+      "id": "phone",
+      "name": "电话",
+      "subtitle": "Telephone",
+      "field": "通信",
+      "period": "近代",
+      "description": "让相隔遥远的人可以实时交谈。"
+    },
+    {
+      "id": "transistor",
+      "name": "晶体管",
+      "subtitle": "Transistor",
+      "field": "电子",
+      "period": "现代",
+      "description": "用微小的半导体器件放大和开关信号，开启集成电路时代。"
+    },
+    {
+      "id": "internet",
+      "name": "互联网",
+      "subtitle": "Internet",
+      "field": "通信",
+      "period": "现代",
+      "description": "通过共同的网络协议连接全球计算设备，改变信息与服务的流通。"
+    }
+  ]
+}

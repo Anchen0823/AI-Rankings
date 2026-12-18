@@ -1,0 +1,89 @@
+{
+  "id": "space",
+  "title": "太空探索的 10 个里程碑",
+  "category": "历史事件",
+  "subject": "里程碑",
+  "criteria": "综合衡量太空探索事件带来的技术突破、科学发现、历史象征意义和对后续任务的影响。",
+  "items": [
+    {
+      "id": "sputnik",
+      "name": "首颗人造地球卫星",
+      "subtitle": "Sputnik 1",
+      "field": "卫星",
+      "period": "1957",
+      "description": "斯普特尼克一号进入地球轨道，开启了人类的航天时代。"
+    },
+    {
+      "id": "gagarin",
+      "name": "人类首次进入太空",
+      "subtitle": "Vostok 1",
+      "field": "载人航天",
+      "period": "1961",
+      "description": "加加林搭乘东方一号飞船绕地球飞行。"
+    },
+    {
+      "id": "eva",
+      "name": "首次太空行走",
+      "subtitle": "Voskhod 2",
+      "field": "载人航天",
+      "period": "1965",
+      "description": "列昂诺夫离开气闸舱，完成首次舱外活动。"
+    },
+    {
+      "id": "apollo",
+      "name": "人类首次登月",
+      "subtitle": "Apollo 11",
+      "field": "月球",
+      "period": "1969",
+      "description": "阿姆斯特朗与奥尔德林在月球表面行走并采集样本。"
+    },
+    {
+      "id": "voyager",
+      "name": "旅行者双探测器发射",
+      "subtitle": "Voyager 1 & 2",
+      "field": "深空",
+      "period": "1977",
+      "description": "两艘探测器开启外行星之旅，随后先后穿越日球层顶。"
+    },
+    {
+      "id": "hubble",
+      "name": "哈勃空间望远镜升空",
+      "subtitle": "Hubble",
+      "field": "观测",
+      "period": "1990",
+      "description": "在地球大气层外观测宇宙，为测量宇宙膨胀速率等研究提供数据。"
+    },
+    {
+      "id": "iss",
+      "name": "国际空间站开始在轨组装",
+      "subtitle": "ISS",
+      "field": "空间站",
+      "period": "1998",
+      "description": "首个舱段曙光号发射，开启多国共同建设的长期在轨实验平台。"
+    },
+    {
+      "id": "falcon",
+      "name": "轨道级火箭一级首次动力着陆",
+      "subtitle": "Falcon 9",
+      "field": "运载火箭",
+      "period": "2015",
+      "description": "猎鹰九号将载荷送入轨道，其一级返回地面并垂直着陆。"
+    },
+    {
+      "id": "change",
+      "name": "首次月球背面软着陆",
+      "subtitle": "Chang’e 4",
+      "field": "月球",
+      "period": "2019",
+      "description": "嫦娥四号借助中继卫星，在月球背面实现软着陆与巡视探测。"
+    },
+    {
+      "id": "webb",
+      "name": "韦布空间望远镜升空",
+      "subtitle": "JWST",
+      "field": "观测",
+      "period": "2021",
+      "description": "利用红外观测探索早期星系、恒星形成和系外行星大气。"
+    }
+  ]
+}

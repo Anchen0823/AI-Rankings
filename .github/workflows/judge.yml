@@ -1,0 +1,38 @@
+name: Generate proposed scores
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  rank:
+    name: Score with ${{ matrix.model }}
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, llama, gemma]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get pinned inference runtime
+        run: |
+          curl --retry 3 -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b7745/llama-b7745-bin-ubuntu-x64.tar.gz -o runtime.tar.gz
+          echo 'c2274945ab304b536d5b9d1f442c30d36a892cac33fe51fc0914481b578234a5  runtime.tar.gz' | sha256sum -c
+          mkdir runtime
+          tar -xzf runtime.tar.gz -C runtime --strip-components=1
+      - name: Download and verify public GGUF
+        run: python3 scripts/score.py "$MODEL" --download
+      - name: Generate ballots
+        run: |
+          LD_LIBRARY_PATH=runtime runtime/llama-server --host 127.0.0.1 --port 8119 -m model.gguf -c 4096 -np 1 -t 4 >runner.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          python3 scripts/score.py "$MODEL" || { tail -80 runner.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ballots-${{ matrix.model }}
+          path: output/${{ matrix.model }}/*.json
+          if-no-files-found: error
