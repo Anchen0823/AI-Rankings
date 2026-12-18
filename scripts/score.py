@@ -55,7 +55,8 @@ for path in sorted(pathlib.Path('data/boards').glob('*.json')):
     with urllib.request.urlopen(request,timeout=180) as r:
         response = json.load(r)['choices'][0]['message']['content']
     print(path, response, flush=True)
-    result = json.loads(response)
+    # Some chat templates wrap the JSON in Markdown and append commentary.
+    result, _ = json.JSONDecoder().raw_decode(response[response.index('{'):])
     if set(result) != set(ids) or not all(type(x) is int and 0 <= x <= 100 for x in result.values()):
         raise ValueError('Invalid scores')
     data = {'version':1,'board':board['id'],'model':{'id':key,'name':name,'variant':file[:-5]},

@@ -1,5 +1,16 @@
 name: Generate proposed scores
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Models to sample
+        type: choice
+        default: '["qwen","llama","gemma"]'
+        options:
+          - '["qwen","llama","gemma"]'
+          - '["llama"]'
+          - '["qwen"]'
+          - '["gemma"]'
 permissions:
   contents: read
 jobs:
@@ -8,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [qwen, llama, gemma]
+        model: ${{ fromJSON(inputs.models) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
