@@ -5,12 +5,13 @@ on:
       models:
         description: Models to sample
         type: choice
-        default: '["qwen","llama","gemma"]'
+        default: '["qwen","llama","gemma","mistral"]'
         options:
-          - '["qwen","llama","gemma"]'
+          - '["qwen","llama","gemma","mistral"]'
           - '["llama"]'
           - '["qwen"]'
           - '["gemma"]'
+          - '["mistral"]'
 permissions:
   contents: read
 jobs:
