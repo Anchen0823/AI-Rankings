@@ -45,7 +45,7 @@ for path in sorted(pathlib.Path('data/boards').glob('*.json')):
     n = board['limit']
     prompt = board['prompt'] + f"""
 Make your own independent top {n} list. Do not use any provided shortlist. Choose exactly {n} distinct entries. Give each a numeric importance score out of 100, in descending order. Do not repeat any entry under a different name. Give only a concise English name for each entry. Output exactly {n} lines. Each line must have only the name, a vertical bar, and the integer score. No title, numbering, units or commentary."""
-    grammar = 'root ::= ' + ' "\n" '.join(['entry']*n) + r'''
+    grammar = 'root ::= ' + r' "\n" '.join(['entry']*n) + r'''
 entry ::= [A-Za-z0-9] [^|\n\r]{1,84} "|" " "? ("100" | [1-9] [0-9]?)
 '''
     payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.25, 'seed':42,
