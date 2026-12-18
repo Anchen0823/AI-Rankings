@@ -40,17 +40,22 @@ else:
     raise RuntimeError('Start llama-server first')
 out = pathlib.Path('output') / key
 out.mkdir(exist_ok=True, parents=True)
-for path in sorted(pathlib.Path('data/boards').glob('*.json')):
-    if os.getenv('BOARD','all') not in ('all',path.stem):
-        continue
+paths = sorted(pathlib.Path('data/boards').glob('*.json')) + sorted(pathlib.Path('submissions').glob('*.json'))
+for path in paths:
     board = json.loads(path.read_text(encoding='utf8'))
+    if path.parent.name == 'submissions':
+        board = board['board']
+        if isinstance(board, str):
+            continue
+    if os.getenv('BOARD','all') not in ('all',board['id']):
+        continue
     n = board['limit']
     guard = {
         'scientists':'Only include individual research scientists with a major contribution to the natural or mathematical sciences from 1526 onward. Check that each person was alive after 1526 and personally conducted scientific research. Use their full names, not family names alone.',
         'inventions':'Use short conventional English names for technologies developed by humans. No dates, numbering, or commentary.',
         'space':'Give only mission names and their year, not claims about firsts, nor astronaut names. Use one entry per mission. Every mission must be distinct and have actually flown.'
     }
-    prompt = board['prompt'] + '\n' + guard.get(board['id'],'') + f"""
+    prompt = board['prompt'] + '\n' + guard.get(board['id'],board['criteria']) + f"""
 Make your own independent top {n} list. Choose exactly {n} distinct entries. Give each a numeric importance score out of 100, in descending order. Do not repeat any entry under a different name. Give only a concise English name for each entry. Output exactly {n} lines in the format Name | score. No title, numbering, units or commentary."""
     grammar = 'root ::= ' + r' "\n" '.join([f'"{i}. " entry' for i in range(1,n+1)]) + r'''
 entry ::= [A-Z] [^|\n\r\t]{1,42} " | " ("100" | [1-9] [0-9])

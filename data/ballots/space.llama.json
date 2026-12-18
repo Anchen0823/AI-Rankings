@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "space",
+  "model": {
+    "id": "llama",
+    "name": "Llama 3.2",
+    "variant": "Llama-3.2-3B-Instruct-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Sputnik 1",
+      "score": 95
+    },
+    {
+      "name": "Explorer 1",
+      "score": 92
+    },
+    {
+      "name": "Luna 3",
+      "score": 89
+    },
+    {
+      "name": "Venera 7",
+      "score": 88
+    },
+    {
+      "name": "Voyager 1",
+      "score": 87
+    },
+    {
+      "name": "Apollo 11",
+      "score": 86
+    },
+    {
+      "name": "Pioneer 10",
+      "score": 85
+    },
+    {
+      "name": "Helios 1",
+      "score": 83
+    },
+    {
+      "name": "Mariner 4",
+      "score": 82
+    },
+    {
+      "name": "Mars Pathfinder",
+      "score": 81
+    }
+  ]
+}

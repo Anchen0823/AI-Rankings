@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "space",
+  "model": {
+    "id": "qwen",
+    "name": "Qwen3",
+    "variant": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Apollo 11",
+      "score": 100
+    },
+    {
+      "name": "Venera 4",
+      "score": 95
+    },
+    {
+      "name": "Voyager 1",
+      "score": 90
+    },
+    {
+      "name": "Hubble Space Telescope",
+      "score": 88
+    },
+    {
+      "name": "Mars Curiosity Rover",
+      "score": 85
+    },
+    {
+      "name": "Sputnik 1",
+      "score": 80
+    },
+    {
+      "name": "Lunar Reconnaissance Orbiter",
+      "score": 78
+    },
+    {
+      "name": "Mars Pathfinder",
+      "score": 75
+    },
+    {
+      "name": "Galileo Mission",
+      "score": 70
+    },
+    {
+      "name": "Chandrayaan-1",
+      "score": 65
+    }
+  ]
+}

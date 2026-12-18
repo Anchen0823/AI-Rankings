@@ -1,0 +1,11 @@
+{
+  "name": "ai-rankings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/check.test.js",
+    "check": "node scripts/build.mjs check",
+    "import": "node scripts/build.mjs import"
+  }
+}

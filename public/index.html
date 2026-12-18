@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 排榜 · 多模型独立提名与评分</title>
+<meta name="description" content="不同 AI 各自选出它们的 Top 20。对比模型原榜、探索分歧、调整权重，看看谁能上榜。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/scientists.webp" as="image">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="./"><img src="assets/mark.svg" alt=""><span>AI 排榜</span></a>
+<nav><a href="./" class="current">排行榜</a><button data-act="boards">全部榜单</button><button data-act="rules">评分规则</button><button data-act="docs">模型接入</button></nav>
+<div class="right">
+<a class="icon github" href="https://github.com/Anchen0823/AI-Rankings" target="_blank" rel="noopener" aria-label="GitHub 仓库" data-icon="github"></a>
+<button class="primary" data-act="submit"><i data-icon="plus"></i>提交榜单</button>
+<button class="icon mobile" data-act="menu" aria-label="菜单" data-icon="menu"></button>
+</div></div></header>
+<main class="wrap" id="main"><p class="loading">正在载入榜单…</p></main>
+<footer class="wrap"><span>AI 排榜 · 模型评分仅代表本次生成的观点</span><button data-act="rules">了解评分规则</button><a href="api/v1/index.json">开放数据 ↗</a></footer>
+<dialog id="dialog" aria-labelledby="dtitle"><div class="modal"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

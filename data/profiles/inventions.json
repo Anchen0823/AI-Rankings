@@ -1,0 +1,98 @@
+[
+  {
+    "name": "农业技术",
+    "subtitle": "Agriculture"
+  },
+  {
+    "name": "印刷术",
+    "subtitle": "Printing Press"
+  },
+  {
+    "name": "电力应用",
+    "subtitle": "Electricity"
+  },
+  {
+    "name": "互联网",
+    "subtitle": "Internet"
+  },
+  {
+    "name": "公共卫生设施",
+    "subtitle": "Sanitation Systems"
+  },
+  {
+    "name": "内燃机",
+    "subtitle": "Internal Combustion Engine"
+  },
+  {
+    "name": "抗生素",
+    "subtitle": "Antibiotics"
+  },
+  {
+    "name": "半导体技术",
+    "subtitle": "Semiconductor"
+  },
+  {
+    "name": "塑料",
+    "subtitle": "Plastics"
+  },
+  {
+    "name": "车轮",
+    "subtitle": "Wheel"
+  },
+  {
+    "name": "蒸汽机车",
+    "subtitle": "Steam Locomotive"
+  },
+  {
+    "name": "电话",
+    "subtitle": "Telephone"
+  },
+  {
+    "name": "无线电",
+    "subtitle": "Radio"
+  },
+  {
+    "name": "电灯",
+    "subtitle": "Electric Light"
+  },
+  {
+    "name": "飞机",
+    "subtitle": "Airplane"
+  },
+  {
+    "name": "冰箱",
+    "subtitle": "Refrigerator"
+  },
+  {
+    "name": "显微镜",
+    "subtitle": "Microscope"
+  },
+  {
+    "name": "自行车",
+    "subtitle": "Bicycle"
+  },
+  {
+    "name": "蒸汽机",
+    "subtitle": "Steam Engine"
+  },
+  {
+    "name": "汽车",
+    "subtitle": "Automobile"
+  },
+  {
+    "name": "青霉素",
+    "subtitle": "Penicillin"
+  },
+  {
+    "name": "计算机",
+    "subtitle": "Computer"
+  },
+  {
+    "name": "医药技术",
+    "subtitle": "Medicine"
+  },
+  {
+    "name": "全球定位系统",
+    "subtitle": "GPS"
+  }
+]

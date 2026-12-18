@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "board": "scientists",
+  "model": {
+    "id": "llama",
+    "name": "Llama 3.2",
+    "variant": "Llama-3.2-3B-Instruct-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Galileo Galilei",
+      "score": 95
+    },
+    {
+      "name": "Johannes Kepler",
+      "score": 92
+    },
+    {
+      "name": "Isaac Newton",
+      "score": 95
+    },
+    {
+      "name": "Blaise Pascal",
+      "score": 85
+    },
+    {
+      "name": "René Descartes",
+      "score": 90
+    },
+    {
+      "name": "Antonie van Leeuwenhoek",
+      "score": 88
+    },
+    {
+      "name": "Robert Hooke",
+      "score": 86
+    },
+    {
+      "name": "Christiaan Huygens",
+      "score": 84
+    },
+    {
+      "name": "Edmond Halley",
+      "score": 82
+    },
+    {
+      "name": "Leonhard Euler",
+      "score": 89
+    },
+    {
+      "name": "Joseph Priestley",
+      "score": 81
+    },
+    {
+      "name": "Alessandro Volta",
+      "score": 83
+    },
+    {
+      "name": "Michael Faraday",
+      "score": 90
+    },
+    {
+      "name": "James Clerk Maxwell",
+      "score": 88
+    },
+    {
+      "name": "Hermann von Helmholtz",
+      "score": 85
+    },
+    {
+      "name": "Louis Pasteur",
+      "score": 87
+    },
+    {
+      "name": "Gregor Mendel",
+      "score": 84
+    },
+    {
+      "name": "Marie Curie",
+      "score": 92
+    },
+    {
+      "name": "Albert Einstein",
+      "score": 98
+    },
+    {
+      "name": "Rosalind Franklin",
+      "score": 89
+    }
+  ]
+}

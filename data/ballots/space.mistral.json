@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "space",
+  "model": {
+    "id": "mistral",
+    "name": "Mistral 7B",
+    "variant": "Mistral-7B-Instruct-v0.3-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Apollo 11",
+      "score": 100
+    },
+    {
+      "name": "Mariner 4",
+      "score": 95
+    },
+    {
+      "name": "Voyager 1 Launch",
+      "score": 90
+    },
+    {
+      "name": "Apollo 8",
+      "score": 85
+    },
+    {
+      "name": "Hubble Space Telescope Deployment",
+      "score": 80
+    },
+    {
+      "name": "Mars Rover Opportunity Landing",
+      "score": 75
+    },
+    {
+      "name": "Galileo Orbit Insertion into Jupiter",
+      "score": 70
+    },
+    {
+      "name": "Apollo 13 Abort and Return",
+      "score": 65
+    },
+    {
+      "name": "Pioneer 10 Launch",
+      "score": 60
+    },
+    {
+      "name": "Cassini-Huygens Titan Landing",
+      "score": 55
+    }
+  ]
+}

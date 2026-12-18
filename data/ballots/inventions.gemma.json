@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "inventions",
+  "model": {
+    "id": "gemma",
+    "name": "Gemma 3",
+    "variant": "gemma-3-4b-it-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Agriculture",
+      "score": 92
+    },
+    {
+      "name": "Printing Press",
+      "score": 88
+    },
+    {
+      "name": "Electricity",
+      "score": 85
+    },
+    {
+      "name": "Internet",
+      "score": 82
+    },
+    {
+      "name": "Sanitation Systems",
+      "score": 79
+    },
+    {
+      "name": "Internal Combustion Engine",
+      "score": 76
+    },
+    {
+      "name": "Antibiotics",
+      "score": 73
+    },
+    {
+      "name": "Semiconductor",
+      "score": 70
+    },
+    {
+      "name": "Plastics",
+      "score": 68
+    },
+    {
+      "name": "Wheel",
+      "score": 65
+    }
+  ]
+}

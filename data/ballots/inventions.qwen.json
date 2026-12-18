@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "inventions",
+  "model": {
+    "id": "qwen",
+    "name": "Qwen3",
+    "variant": "Qwen3-4B-Instruct-2507-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Printing Press",
+      "score": 95
+    },
+    {
+      "name": "Electric Light",
+      "score": 94
+    },
+    {
+      "name": "Steam Engine",
+      "score": 92
+    },
+    {
+      "name": "Internet",
+      "score": 93
+    },
+    {
+      "name": "Wheel",
+      "score": 96
+    },
+    {
+      "name": "Agriculture",
+      "score": 91
+    },
+    {
+      "name": "Plastics",
+      "score": 88
+    },
+    {
+      "name": "Computer",
+      "score": 90
+    },
+    {
+      "name": "Medicine",
+      "score": 87
+    },
+    {
+      "name": "GPS",
+      "score": 85
+    }
+  ]
+}

@@ -3,3 +3,5 @@ node_modules/
 .playwright-cli/
 .env*
 *.log
+public/api/v1/*.json
+!public/api/v1/schema.json

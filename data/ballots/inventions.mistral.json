@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "inventions",
+  "model": {
+    "id": "mistral",
+    "name": "Mistral 7B",
+    "variant": "Mistral-7B-Instruct-v0.3-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Wheel",
+      "score": 95
+    },
+    {
+      "name": "Printing Press",
+      "score": 90
+    },
+    {
+      "name": "Electricity",
+      "score": 88
+    },
+    {
+      "name": "Steam Engine",
+      "score": 85
+    },
+    {
+      "name": "Internet",
+      "score": 80
+    },
+    {
+      "name": "Automobile",
+      "score": 78
+    },
+    {
+      "name": "Telephone",
+      "score": 75
+    },
+    {
+      "name": "Airplane",
+      "score": 70
+    },
+    {
+      "name": "Penicillin",
+      "score": 65
+    },
+    {
+      "name": "Computer",
+      "score": 60
+    }
+  ]
+}

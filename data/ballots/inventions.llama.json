@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "board": "inventions",
+  "model": {
+    "id": "llama",
+    "name": "Llama 3.2",
+    "variant": "Llama-3.2-3B-Instruct-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Printing Press",
+      "score": 95
+    },
+    {
+      "name": "Steam Locomotive",
+      "score": 92
+    },
+    {
+      "name": "Telephone",
+      "score": 88
+    },
+    {
+      "name": "Radio",
+      "score": 85
+    },
+    {
+      "name": "Electric Light",
+      "score": 83
+    },
+    {
+      "name": "Airplane",
+      "score": 80
+    },
+    {
+      "name": "Internet",
+      "score": 78
+    },
+    {
+      "name": "Refrigerator",
+      "score": 75
+    },
+    {
+      "name": "Microscope",
+      "score": 72
+    },
+    {
+      "name": "Bicycle",
+      "score": 68
+    }
+  ]
+}

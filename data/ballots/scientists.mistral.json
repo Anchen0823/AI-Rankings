@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "board": "scientists",
+  "model": {
+    "id": "mistral",
+    "name": "Mistral 7B",
+    "variant": "Mistral-7B-Instruct-v0.3-Q4_K_M"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Isaac Newton",
+      "score": 95
+    },
+    {
+      "name": "Albert Einstein",
+      "score": 93
+    },
+    {
+      "name": "Charles Darwin",
+      "score": 92
+    },
+    {
+      "name": "Galileo Galilei",
+      "score": 90
+    },
+    {
+      "name": "Nicolaus Copernicus",
+      "score": 88
+    },
+    {
+      "name": "Michael Faraday",
+      "score": 87
+    },
+    {
+      "name": "Johannes Kepler",
+      "score": 86
+    },
+    {
+      "name": "Max Planck",
+      "score": 85
+    },
+    {
+      "name": "Robert Hooke",
+      "score": 84
+    },
+    {
+      "name": "James Clerk Maxwell",
+      "score": 83
+    },
+    {
+      "name": "Antoine Laurent de Lavoisier",
+      "score": 82
+    },
+    {
+      "name": "Gregor Mendel",
+      "score": 81
+    },
+    {
+      "name": "Marie Curie",
+      "score": 80
+    },
+    {
+      "name": "Blaise Pascal",
+      "score": 79
+    },
+    {
+      "name": "Leonhard Euler",
+      "score": 78
+    },
+    {
+      "name": "Alexander Graham Bell",
+      "score": 77
+    },
+    {
+      "name": "Louis Pasteur",
+      "score": 76
+    },
+    {
+      "name": "Thomas Edison",
+      "score": 75
+    },
+    {
+      "name": "Stephen Hawking",
+      "score": 74
+    },
+    {
+      "name": "Rosalind Franklin",
+      "score": 73
+    }
+  ]
+}
