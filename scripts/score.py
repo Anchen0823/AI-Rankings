@@ -1,6 +1,6 @@
 """Generate a proposed ballot for each board with a local llama.cpp server."""
 import json
-import random
+import re
 import sys
 import os
 import hashlib
@@ -44,24 +44,25 @@ for path in sorted(pathlib.Path('data/boards').glob('*.json')):
     board = json.loads(path.read_text(encoding='utf8'))
     n = board['limit']
     guard = {
-        'scientists':'Only include real, individual research scientists with a specific major scientific contribution between 1526 and 2026. Double check their dates and eligibility. Full names only, no titles or fields.',
+        'scientists':'Only include individual research scientists with a major contribution to the natural or mathematical sciences from 1526 onward. Check that each person was alive after 1526 and personally conducted scientific research. Use their full names, not family names alone.',
         'inventions':'Use short conventional English names for technologies developed by humans. No dates, numbering, or commentary.',
         'space':'Give only mission names and their year, not claims about firsts, nor astronaut names. Use one entry per mission. Every mission must be distinct and have actually flown.'
     }
     prompt = board['prompt'] + '\n' + guard.get(board['id'],'') + f"""
 Make your own independent top {n} list. Choose exactly {n} distinct entries. Give each a numeric importance score out of 100, in descending order. Do not repeat any entry under a different name. Give only a concise English name for each entry. Output exactly {n} lines in the format Name | score. No title, numbering, units or commentary."""
-    grammar = 'root ::= ' + r' "\n" '.join(['entry']*n) + r'''
-entry ::= [A-Za-z] [^|\n\r\t]{1,54} "|" " "? ("100" | [1-9] [0-9]?)
+    grammar = 'root ::= ' + r' "\n" '.join([f'"{i}. " entry' for i in range(1,n+1)]) + r'''
+entry ::= [A-Z] [^|\n\r\t]{1,42} " | " ("100" | [1-9] [0-9])
 '''
-    payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.55, 'seed':73,
+    if board['id']=='scientists':
+        grammar=grammar.replace(r'[A-Z] [^|\n\r\t]{1,42}',r'[A-Z] [^|0-9\n\r\t ,()]{1,16} " " [A-Z] [^|0-9\n\r\t,()]{1,25}')
+    payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.65, 'seed':117,
                'max_tokens':1300, 'grammar':grammar}
     for attempt in range(3):
-        payload['seed'] = 73 + attempt
+        payload['seed'] = 117 + attempt
         request = urllib.request.Request(url+'/v1/chat/completions',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})
         with urllib.request.urlopen(request,timeout=220) as r:
             response = json.load(r)['choices'][0]['message']['content']
         print(path, 'seed', payload['seed'], response, flush=True)
-        import re
         scores = []
         for line in response.strip().splitlines():
             match = re.fullmatch(r'\s*(?:\d+[.)]\s+)?([^|]+)\s*\|\s*(\d{1,3})\s*',line)
