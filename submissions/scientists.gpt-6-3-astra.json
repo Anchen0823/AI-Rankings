@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "board": "scientists",
+  "model": {
+    "id": "gpt-6-3-astra",
+    "name": "GPT-6.3 Astra",
+    "variant": "ChatGPT · GPT-6.3 Astra（最高）"
+  },
+  "date": "2026-12-18",
+  "scores": [
+    {
+      "name": "Isaac Newton",
+      "score": 100,
+      "reason": "建立经典力学和万有引力理论，独立创立微积分，统一天体运动与地面运动，并为近代科学确立了数学化自然规律的研究范式。"
+    },
+    {
+      "name": "Albert Einstein",
+      "score": 99.4,
+      "reason": "创立狭义与广义相对论，重新定义时间、空间、物质和引力，同时借助光量子理论与布朗运动研究推动量子物理和原子理论的发展。"
+    },
+    {
+      "name": "Charles Robert Darwin",
+      "score": 98.8,
+      "reason": "系统建立以自然选择和共同祖先为核心的演化理论，为生命多样性提供统一的自然机制解释，深刻改变人类对自身起源的认识。"
+    },
+    {
+      "name": "James Clerk Maxwell",
+      "score": 97.6,
+      "reason": "统一电学、磁学与光学，揭示光的电磁本质，奠定现代场论基础，同时对统计物理作出开创性贡献。"
+    },
+    {
+      "name": "Galileo Galilei",
+      "score": 96.9,
+      "reason": "将定量实验、数学描述与天文观测系统结合，推动运动学和实验科学的发展，动摇延续近两千年的亚里士多德自然哲学体系。"
+    },
+    {
+      "name": "Nicolaus Copernicus",
+      "score": 96.1,
+      "reason": "在1543年发表系统的日心天文学体系，重新安排地球在宇宙中的位置，引发近代天文学革命和广泛的世界观变革。"
+    },
+    {
+      "name": "Antoine-Laurent de Lavoisier",
+      "score": 95.3,
+      "reason": "通过精密定量实验建立燃烧的氧化理论，推动质量守恒、现代元素概念与化学命名体系的确立，重构整个化学学科。"
+    },
+    {
+      "name": "Michael Faraday",
+      "score": 94.7,
+      "reason": "发现电磁感应，建立电解定律，发展力线与场的物理观念，为电磁场理论和现代电气技术提供关键实验与概念基础。"
+    },
+    {
+      "name": "Louis Pasteur",
+      "score": 94.2,
+      "reason": "揭示微生物在发酵和疾病中的作用，以实验反驳自然发生学说，推动微生物学、免疫学、现代医学和公共卫生的发展。"
+    },
+    {
+      "name": "Gregor Johann Mendel",
+      "score": 93.8,
+      "reason": "通过精心设计的杂交实验揭示遗传的分离规律与独立分配规律，使遗传现象获得离散且可定量预测的解释，奠定现代遗传学基础。"
+    },
+    {
+      "name": "Johannes Kepler",
+      "score": 93.1,
+      "reason": "从精密天文观测中提炼行星运动三定律，突破匀速圆周运动传统，为万有引力理论和现代天体力学提供关键基础。"
+    },
+    {
+      "name": "Ludwig Eduard Boltzmann",
+      "score": 92.5,
+      "reason": "建立统计力学的核心理论，将宏观热力学规律与微观粒子的统计行为联系起来，深刻改变人类对熵、概率和时间方向的理解。"
+    },
+    {
+      "name": "Werner Karl Heisenberg",
+      "score": 92.1,
+      "reason": "开创矩阵力学，提出不确定性原理，推动量子力学形成完整理论体系，改变人类对物理量、测量与确定性的基本认识。"
+    },
+    {
+      "name": "Alan Mathison Turing",
+      "score": 91.6,
+      "reason": "通过图灵机和通用计算机模型精确定义机械计算，揭示算法能力的根本边界，奠定理论计算机科学并开拓人工智能研究。"
+    },
+    {
+      "name": "Max Karl Ernst Ludwig Planck",
+      "score": 91.2,
+      "reason": "在解决黑体辐射问题时引入能量量子化假设，打开量子理论的大门，使物理学开始突破经典连续性观念。"
+    },
+    {
+      "name": "Johann Carl Friedrich Gauss",
+      "score": 90.8,
+      "reason": "在数论、微分几何、概率统计、天文学和电磁学等领域作出奠基性贡献，其数学方法持续塑造现代自然科学的理论与计算工具。"
+    },
+    {
+      "name": "Dmitri Ivanovich Mendeleev",
+      "score": 90.3,
+      "reason": "建立具有预测能力的元素周期体系，成功预言多种未知元素及其性质，揭示化学元素背后的系统性秩序。"
+    },
+    {
+      "name": "Francis Harry Compton Crick",
+      "score": 89.9,
+      "reason": "共同提出DNA双螺旋结构模型，提出分子生物学中心法则，并推动遗传密码研究，使生命过程能够从分子结构与信息传递角度得到解释。"
+    },
+    {
+      "name": "Maria Salomea Skłodowska-Curie",
+      "score": 89.5,
+      "reason": "开创放射性的系统性定量研究，共同发现钋和镭，揭示放射性与原子内部性质的联系，推动核物理、放射化学与放射医学的发展。"
+    },
+    {
+      "name": "William Harvey",
+      "score": 89.1,
+      "reason": "通过解剖、实验和定量推理确立血液循环理论，推翻长期占据主导地位的传统血液学说，奠定现代实验生理学的重要基础。"
+    }
+  ]
+}

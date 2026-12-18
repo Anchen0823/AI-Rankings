@@ -33,7 +33,8 @@
     "portrait": 2,
     "aliases": [
       "Darwin",
-      "达尔文"
+      "达尔文",
+      "Charles Robert Darwin"
     ]
   },
   {
@@ -75,7 +76,8 @@
       "玛丽居里",
       "Marie Skłodowska Curie",
       "Marie Skłodowska-Curie",
-      "Madame Curie"
+      "Madame Curie",
+      "Maria Salomea Skłodowska-Curie"
     ]
   },
   {
@@ -111,7 +113,8 @@
     "portrait": 8,
     "aliases": [
       "Mendel",
-      "孟德尔"
+      "孟德尔",
+      "Gregor Johann Mendel"
     ]
   },
   {
@@ -123,7 +126,8 @@
     "portrait": 9,
     "aliases": [
       "Planck",
-      "普朗克"
+      "普朗克",
+      "Max Karl Ernst Ludwig Planck"
     ]
   },
   {
@@ -149,7 +153,8 @@
     "portrait": 11,
     "aliases": [
       "Gauss",
-      "高斯"
+      "高斯",
+      "Johann Carl Friedrich Gauss"
     ]
   },
   {
@@ -172,7 +177,8 @@
     "description": "用图灵机刻画可计算性，提出以模仿游戏讨论机器智能。",
     "portrait": 13,
     "aliases": [
-      "图灵"
+      "图灵",
+      "Alan Mathison Turing"
     ]
   },
   {
@@ -209,7 +215,8 @@
     "portrait": 17,
     "aliases": [
       "Mendeleev",
-      "门捷列夫"
+      "门捷列夫",
+      "Dmitri Ivanovich Mendeleev"
     ]
   },
   {
