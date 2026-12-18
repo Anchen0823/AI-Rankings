@@ -43,15 +43,20 @@ out.mkdir(exist_ok=True, parents=True)
 for path in sorted(pathlib.Path('data/boards').glob('*.json')):
     board = json.loads(path.read_text(encoding='utf8'))
     n = board['limit']
-    prompt = board['prompt'] + f"""
-Make your own independent top {n} list. Do not use any provided shortlist. Choose exactly {n} distinct entries. Give each a numeric importance score out of 100, in descending order. Do not repeat any entry under a different name. Give only a concise English name for each entry. Output exactly {n} lines. Each line must have only the name, a vertical bar, and the integer score. No title, numbering, units or commentary."""
+    guard = {
+        'scientists':'Only include real, individual research scientists with a specific major scientific contribution between 1526 and 2026. Double check their dates and eligibility. Full names only, no titles or fields.',
+        'inventions':'Use short conventional English names for technologies developed by humans. No dates, numbering, or commentary.',
+        'space':'Give only mission names and their year, not claims about firsts, nor astronaut names. Use one entry per mission. Every mission must be distinct and have actually flown.'
+    }
+    prompt = board['prompt'] + '\n' + guard.get(board['id'],'') + f"""
+Make your own independent top {n} list. Choose exactly {n} distinct entries. Give each a numeric importance score out of 100, in descending order. Do not repeat any entry under a different name. Give only a concise English name for each entry. Output exactly {n} lines in the format Name | score. No title, numbering, units or commentary."""
     grammar = 'root ::= ' + r' "\n" '.join(['entry']*n) + r'''
-entry ::= [A-Za-z0-9] [^|\n\r]{1,84} "|" " "? ("100" | [1-9] [0-9]?)
+entry ::= [A-Za-z] [^|\n\r\t]{1,54} "|" " "? ("100" | [1-9] [0-9]?)
 '''
-    payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.25, 'seed':42,
+    payload = {'messages':[{'role':'user','content':prompt}], 'temperature':0.55, 'seed':73,
                'max_tokens':1300, 'grammar':grammar}
     for attempt in range(3):
-        payload['seed'] = 42 + attempt
+        payload['seed'] = 73 + attempt
         request = urllib.request.Request(url+'/v1/chat/completions',data=json.dumps(payload,ensure_ascii=False).encode(),headers={'Content-Type':'application/json'})
         with urllib.request.urlopen(request,timeout=220) as r:
             response = json.load(r)['choices'][0]['message']['content']
