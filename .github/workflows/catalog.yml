@@ -1,0 +1,24 @@
+name: Inspect model availability
+on: workflow_dispatch
+permissions:
+  contents: read
+  models: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: List chat models and test Chinese output
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          const headers = {Authorization: 'Bearer ' + process.env.GH_TOKEN, 'Content-Type':'application/json'}
+          const catalog = await fetch('https://models.github.ai/catalog/models',{headers})
+          console.log(catalog.status)
+          const models = await catalog.json()
+          if (!Array.isArray(models)) throw new Error(JSON.stringify(models))
+          console.log(models.map(m=>m.id).join(' '))
+          const res = await fetch('https://models.github.ai/inference/chat/completions',{headers,method:'POST',body:JSON.stringify({model:'openai/gpt-4.1-mini',messages:[{role:'user',content:'用一句中文说明牛顿最重要的科学贡献。'}]})})
+          console.log(res.status, (await res.text()).slice(0,700))
+          JS
