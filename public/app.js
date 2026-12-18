@@ -10,7 +10,8 @@ const action=(id,label,ic,css='btn')=>`<button class="${css}" data-act="${id}" a
 const theme=id=>['scientists','inventions','space'].includes(id)?id:'generic'
 const dialog=$('#dialog')
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon,e.dataset.icon==='github'?22:19))
-let catalog=[], data, board, votes, rows, weights, mode, query, all, timer, generation=0
+const {boards:catalog,first}=JSON.parse($('#initial').textContent)
+let data, board, votes, rows, weights, mode, query, all, timer, generation=0
 const fetchJSON=async file=>{
   const res=await fetch('api/v1/'+file+'.json')
   if(!res.ok) throw Error('无法读取 '+file)
@@ -49,10 +50,9 @@ async function loadBoard(){
   const seq=++generation
   try{
     dialog.close()
-    if(!catalog.length) catalog=(await fetchJSON('index')).boards
     const [slug,params]=location.hash.slice(1).split('?')
     const b=catalog.find(c=>c.id===slug) || catalog[0]
-    const fresh=await fetchJSON(b.id)
+    const fresh=b.id===first.board.id?first:await fetchJSON(b.id)
     if(seq!==generation)return
     data=fresh
     board=fresh.board

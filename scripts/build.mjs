@@ -53,5 +53,10 @@ if (!action) {
   })
   write(dir+'index.json',{version:1,boards:index})
   write(dir+'example.json',sample())
+  // Keep the first view usable without two additional round trips.
+  const template=readFileSync('scripts/index.template.html','utf8')
+  const initial={boards:index,first:read(dir+index[0].url)}
+  const safe=JSON.stringify(initial).replaceAll('<','\\u003c')
+  writeFileSync('public/index.html',template.replace('<!--bootstrap-->',()=>safe))
   console.log(index.map(b=>b.title+' × '+b.models.length).join('\n'))
 }
